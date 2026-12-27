@@ -6,7 +6,7 @@
 
 *From the Japanese* ekiden*, a relay where a sash passes from runner to runner: a training job passes from device to device without losing its work.*
 
-[Live testnet](https://ekido.duckdns.org) · [How it works](https://github.com/ekido-ai/ekido-core#readme) · [Evidence](https://github.com/ekido-ai/ekido-core/tree/main/experiments/results)
+[Live testnet](https://ekido.xyz) · [How it works](https://github.com/ekido-ai/ekido-core#readme) · [Evidence](https://github.com/ekido-ai/ekido-core/tree/main/experiments/results)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 - **Survives:** when a device drops out mid-training, the job moves to another one from its last checked checkpoint.
 - **Refuses bad work:** a quality test, fixed before training starts, checks the result on held-out data. Work that fails is never paid.
-- **Settles openly:** each payment leaves a record anyone can check. Today that's an escrow on the Base Sepolia test network, with test money only.
+- **Settles openly:** each payment leaves a record anyone can check. Today payments use Razorpay's test mode and an escrow on the Base Sepolia test network, with test money only.
 
 ### What has actually run
 
@@ -33,22 +33,24 @@ These are prototype results on a few machines, not production claims. The contra
 
 ### Repositories
 
+The project was split into one repo per service on 17 November 2026 (it was called GPUChain until 15 November 2026).
+
 | | Repository | What it holds |
 |---|---|---|
 | 🧩 | [ekido-core](https://github.com/ekido-ai/ekido-core) | Shared library, API contract, design and security docs, the evidence |
 | 🧭 | [ekido-coordinator](https://github.com/ekido-ai/ekido-coordinator) | Schedules training across devices: recovery, checkpoints, quality checks, settlement |
 | 🏢 | [ekido-platform](https://github.com/ekido-ai/ekido-platform) | Accounts, teams, API keys, quotes, payments and plans |
 | ⚡ | [ekido-inference](https://github.com/ekido-ai/ekido-inference) | Serves finished models (Rust) |
-| 🖥️ | [ekido-workers](https://github.com/ekido-ai/ekido-workers) | What providers run: the agent, the training runtime, the verifier |
-| 🌐 | [ekido-web](https://github.com/ekido-ai/ekido-web) | The web app |
+| 🖥️ | [ekido-workers](https://github.com/ekido-ai/ekido-workers) | What providers run: the agent, the training runtime, the verifier, the provider kit |
+| 🌐 | [ekido-web](https://github.com/ekido-ai/ekido-web) | The web app, and the tool that removes personal data in the browser before upload (Rust) |
 | 📜 | [ekido-contracts](https://github.com/ekido-ai/ekido-contracts) | Escrow and proof-anchoring contracts |
-| 🛠️ | [ekido-infra](https://github.com/ekido-ai/ekido-infra) | Servers, deploys, end-to-end tests, the runbook |
+| 🛠️ | [ekido-infra](https://github.com/ekido-ai/ekido-infra) | Server setup, deploys, Kubernetes files, end-to-end tests, the runbook |
 
 ### How we build
 
 - **Open code:** what runs on providers' devices and what moves money can be read by anyone.
-- **No report, no merge:** every change ships with its tests, its debugging notes and the raw data behind its numbers.
-- **Test network only,** until an independent audit.
+- **No report, no merge:** every change ships with its tests, its debugging notes and the raw data behind its numbers. An automatic check enforces it.
+- **Test networks only,** until an independent audit. No real money moves.
 
 <div align="center">
 <sub>Built in India 🇮🇳 · Python · Rust · TypeScript · Solidity</sub>
