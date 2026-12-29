@@ -46,8 +46,10 @@ Ekido trains small AI models on spare devices and checks each result before payo
 ## Links
 
 - Site: [https://ekido.xyz](https://ekido.xyz)
+- LinkedIn: [linkedin.com/company/ekido-ai](https://www.linkedin.com/company/ekido-ai)
 - Docs and API specs: [ekido-core/docs](https://github.com/ekido-ai/ekido-core/tree/main/docs)
 - Earn with a device: [https://ekido.xyz/provide](https://ekido.xyz/provide) and [provider kit](https://github.com/ekido-ai/ekido-workers/tree/main/provider-kit)
+- Found a security problem? [Tell us privately](https://github.com/ekido-ai/ekido-core/security/advisories/new)
 
 ## Status
 
