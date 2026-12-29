@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Ekido">
+  <rect width="960" height="220" rx="16" fill="#131E29"/>
+  <rect x="0" y="0" width="12" height="220" rx="4" fill="#FE5000"/>
+  <circle cx="88" cy="110" r="24" fill="none" stroke="#FE5000" stroke-width="5"/>
+  <circle cx="88" cy="110" r="8" fill="#FE5000"/>
+  <text x="136" y="106" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="48" font-weight="700" letter-spacing="-0.5">Ekido</text>
+  <text x="136" y="144" fill="#C9D3DD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400">Train on spare GPUs. Pay only for what works.</text>
+</svg>

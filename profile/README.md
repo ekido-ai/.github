@@ -1,57 +1,54 @@
-<div align="center">
+<img src="banner.svg" alt="Ekido: train on spare GPUs, pay only for what works" width="100%">
 
 # Ekido
 
-**Your own small AI model, trained on spare devices. You pay only when it works.**
+Ekido trains small AI models on spare devices and checks each result before payout. When a device drops out, the job moves to another device from its last checked checkpoint.
 
-*From the Japanese* ekiden*, a relay where a sash passes from runner to runner: a training job passes from device to device without losing its work.*
+*From the Japanese* ekiden*, a relay where runners pass a sash without stopping.*
 
-[Live testnet](https://ekido.xyz) · [How it works](https://github.com/ekido-ai/ekido-core#readme) · [Evidence](https://github.com/ekido-ai/ekido-core/tree/main/experiments/results)
+## How a job works
 
-</div>
+1. **Ask.** You bring examples of the task, get a fixed price and pay. The money is held, not spent.
+2. **Train.** Spare GPUs do the work. If one drops out, another carries on from the last checked checkpoint.
+3. **Check.** Independent runs of our verifier test the finished model on examples it never saw.
+4. **Settle.** If it passes, the providers are paid and you get your model. If it fails, you get your money back.
 
----
+## Repositories
 
-### What Ekido does
+### Core and contracts
 
-- **Survives:** when a device drops out mid-training, the job moves to another one from its last checked checkpoint.
-- **Refuses bad work:** a quality test, fixed before training starts, checks the result on held-out data. Work that fails is never paid.
-- **Settles openly:** each payment leaves a record anyone can check. Today payments use Razorpay's test mode and an escrow on the Base Sepolia test network, with test money only.
+| Repository | Purpose |
+| --- | --- |
+| [ekido-core](https://github.com/ekido-ai/ekido-core) | The shared library, API contract and evidence behind Ekido, which trains small AI models on spare GPUs. |
+| [ekido-contracts](https://github.com/ekido-ai/ekido-contracts) | The escrow that pays for a training job only when it passes, and the contract that anchors its proofs. |
 
-### What has actually run
+### Services
 
-Every number traces to a raw file in [`experiments/results`](https://github.com/ekido-ai/ekido-core/tree/main/experiments/results).
+| Repository | Purpose |
+| --- | --- |
+| [ekido-coordinator](https://github.com/ekido-ai/ekido-coordinator) | Runs each training job: picks devices, moves work when one drops out, checks the result and settles. |
+| [ekido-platform](https://github.com/ekido-ai/ekido-platform) | The customer API: accounts, teams, datasets, quotes, test-mode payments, API keys and model access. |
+| [ekido-inference](https://github.com/ekido-ai/ekido-inference) | Serves finished models behind API keys, with limits per key. Written in Rust on top of llama.cpp. |
 
-| | |
-|---|---|
-| A provider was killed mid-run | noticed in 0.6 s; training resumed elsewhere 65 s later; 8 of 400 steps lost (RTX 3060 Laptop) |
-| A replacement returned junk (24.8% vs 89.2%) | refused, and paid 0 |
-| One run handed across GPUs | Tesla T4 → RTX 3060 → T4, accuracy 89.6% → 90.6% → 90.5% |
-| A real testnet settlement | 0.15 test USDC locked, 0.12 paid, 0.03 refunded (Base Sepolia) |
+### Clients and providers
 
-These are prototype results on a few machines, not production claims. The contracts are unaudited.
+| Repository | Purpose |
+| --- | --- |
+| [ekido-web](https://github.com/ekido-ai/ekido-web) | The Ekido website and app, with a personal-data remover that runs inside the browser. |
+| [ekido-workers](https://github.com/ekido-ai/ekido-workers) | What runs on a provider's device: the agent, the training runtime, the quality verifier and the setup kit. |
 
-### Repositories
+### Operations
 
-The project was split into one repo per service on 17 November 2026 (it was called GPUChain until 15 November 2026).
+| Repository | Purpose |
+| --- | --- |
+| [ekido-infra](https://github.com/ekido-ai/ekido-infra) | How Ekido is set up, released, backed up and tested: server scripts, end-to-end tests and the runbook. |
 
-| | Repository | What it holds |
-|---|---|---|
-| 🧩 | [ekido-core](https://github.com/ekido-ai/ekido-core) | Shared library, API contract, design and security docs, the evidence |
-| 🧭 | [ekido-coordinator](https://github.com/ekido-ai/ekido-coordinator) | Schedules training across devices: recovery, checkpoints, quality checks, settlement |
-| 🏢 | [ekido-platform](https://github.com/ekido-ai/ekido-platform) | Accounts, teams, API keys, quotes, payments and plans |
-| ⚡ | [ekido-inference](https://github.com/ekido-ai/ekido-inference) | Serves finished models (Rust) |
-| 🖥️ | [ekido-workers](https://github.com/ekido-ai/ekido-workers) | What providers run: the agent, the training runtime, the verifier, the provider kit |
-| 🌐 | [ekido-web](https://github.com/ekido-ai/ekido-web) | The web app, and the tool that removes personal data in the browser before upload (Rust) |
-| 📜 | [ekido-contracts](https://github.com/ekido-ai/ekido-contracts) | Escrow and proof-anchoring contracts |
-| 🛠️ | [ekido-infra](https://github.com/ekido-ai/ekido-infra) | Server setup, deploys, Kubernetes files, end-to-end tests, the runbook |
+## Links
 
-### How we build
+- Site: [https://ekido.xyz](https://ekido.xyz)
+- Docs and API specs: [ekido-core/docs](https://github.com/ekido-ai/ekido-core/tree/main/docs)
+- Earn with a device: [https://ekido.xyz/provide](https://ekido.xyz/provide) and [provider kit](https://github.com/ekido-ai/ekido-workers/tree/main/provider-kit)
 
-- **Open code:** what runs on providers' devices and what moves money can be read by anyone.
-- **No report, no merge:** every change ships with its tests, its debugging notes and the raw data behind its numbers. An automatic check enforces it.
-- **Test networks only,** until an independent audit. No real money moves.
+## Status
 
-<div align="center">
-<sub>Built in India 🇮🇳 · Python · Rust · TypeScript · Solidity</sub>
-</div>
+Prototype. Payments run in Razorpay test mode and the chain is Base Sepolia (testnet). Smart contracts are unaudited. Verifiers are run by the team, so verification is permissioned.
