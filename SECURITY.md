@@ -18,6 +18,7 @@ We'll acknowledge the report and agree a time to fix it before anything is publi
 - `ekido-workers/`: the provider agent, training runtime and verifier, including checkpoint loading.
 - `ekido-platform/`: accounts, teams, API keys, datasets and test-mode payments.
 - `ekido-inference/`: access to finished models, and the limits per key.
+- `ekido-devices/`: joining with an invite, signed requests from phones, and the Windows app.
 - `ekido-infra/`: the server setup and the release scripts.
 - `ekido-web/`: the web app, including wallet sign-in and the in-browser verification of payouts.
 
