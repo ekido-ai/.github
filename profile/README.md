@@ -37,6 +37,7 @@ Ekido trains small AI models on spare devices and checks each result before payo
 | [ekido-web](https://github.com/ekido-ai/ekido-web) | The Ekido website and app, with a personal-data remover that runs inside the browser. |
 | [ekido-workers](https://github.com/ekido-ai/ekido-workers) | What runs on a provider's device: the agent, the training runtime, the quality verifier and the setup kit. |
 | [ekido-devices](https://github.com/ekido-ai/ekido-devices) | Lets phones and gaming PCs do small pieces of AI work while idle: the service, the Android app and the Windows app. Early stage. |
+| [ekido-models](https://github.com/ekido-ai/ekido-models) | Ekido's own base model for Hindi and Hinglish, fine-tuned from an open-weight model. Research stage: data sources, tests and results. |
 
 ### Operations
 
